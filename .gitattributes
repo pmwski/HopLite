@@ -1,0 +1,8 @@
+# No Git LFS: the large datasets are downloaded on the server (scripts.download_data),
+# not tracked here. Plain `git clone` is all you need.
+
+# normalize line endings for the Linux server checkout
+*.sh text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+run_all.sh text eol=lf

@@ -1,0 +1,28 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# generated per-encoder artifacts (regenerated on the server by scripts.precompute)
+data/emb_*.npy
+data/sent_index/
+
+# retrain-only: psi checkpoints are trained on the server
+checkpoints/*/
+
+# generated at eval time
+cache/
+results/
+
+# HippoRAG_v2 benchmark+corpus JSONs: downloaded on the server (scripts.download_data)
+data/hotpotqa.json
+data/hotpotqa_corpus.json
+data/2wikimultihopqa.json
+data/2wikimultihopqa_corpus.json
+data/musique.json
+data/musique_corpus.json

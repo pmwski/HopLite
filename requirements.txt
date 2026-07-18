@@ -1,0 +1,20 @@
+# Phalanx runtime. Tested on Linux + CUDA (H100).
+#
+# TRANSFORMERS VERSION: NV-Embed-v2 ships custom model code validated against
+# transformers 4.42.x. Qwen3-Embedding-4B needs a NEWER transformers (>=4.51) and
+# therefore CANNOT share an env with NV-Embed-v2 -- pick one encoder per venv.
+# This file is pinned for the NV-Embed-v2 / e5 path (the intended H100 run).
+torch>=2.1
+transformers==4.42.4          # NV-Embed-v2 custom code; e5/MiniLM work here too
+tokenizers>=0.19
+numpy>=1.24
+accelerate>=0.30
+einops>=0.7                   # NV-Embed-v2 custom code
+sentencepiece>=0.1.99         # NV-Embed-v2 (Mistral) tokenizer
+protobuf>=3.20                # ditto
+huggingface_hub>=0.23        # scripts.download_data (pulls HippoRAG_v2 datasets)
+openai>=1.30                  # OpenRouter (Llama-3.3-70B reader) + z_j decomposition
+# flash-attn is OPTIONAL for NV-Embed-v2 (it falls back to eager attention).
+#
+# For the Qwen encoder instead, use a SEPARATE venv with:
+#   transformers>=4.51  bitsandbytes>=0.43  accelerate
